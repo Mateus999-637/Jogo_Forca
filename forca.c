@@ -1,73 +1,85 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include <time.h>
+#include <locale.h>
 #include <stdbool.h>
 
 //ESSE JOGO TERÁ A VERSÃO COM 2 JOGADORES E A VERSÃO CONTRA A MÁQUINA ( COM DICAS )
 
-int main(){
-	
-	char palavra_secreta[15];
-	//maximo de 15 letras
-	
-	char escolha;
-	
-	int acertos = 0;
-	int erros = 0;
-	
-	// se chegar a 7 erros, o programa encerra.
-	
-	printf("Bem vindo ao jogo da forca. \n");
-	printf("Escreva a palavra secreta: ");
-	scanf(" %s", &palavra_secreta);
-	
-	int tamanho_ps = strlen(palavra_secreta);
-	char palavra_secreta_underlines[tamanho_ps];
-	
-	system("cls");
-	
-	for (int i=0; i<tamanho_ps; i++){
-		printf("_ ");
-		palavra_secreta_underlines[i] = '_';
-	}
-	
-	while (1){
-	
-	bool acertou = false;
-	
-	printf(" Por favor, digite uma letra: \n");
-	scanf(" %c", &escolha);
+int main() {
 
-    system("cls");
-	
-	for (int i =0; i<tamanho_ps; i++){
-		if (palavra_secreta[i] == escolha){	
-		palavra_secreta_underlines[i] = escolha;
-		acertou = true;
-		acertos++;
-		}
-		printf(" %c", palavra_secreta_underlines[i]);
-	}
-	
-	if (!acertou){
-		printf(" Essa letra nao existe na palavra. \n");
-		erros++;
-		printf(" Voce tem %d erros.", erros);
-	}
-	else{
-		printf(" Voce tem %d acertos:", acertos);
-	}
-	
-	if ( acertos == tamanho_ps){
-		printf("\nParabens, voce acertou a palavra! era %s", palavra_secreta);
-		break;
-	}
-	
-	if (erros == 7) {
-		printf("\nO programa encerrou. Tentativa maxima de 7. A palavra secreta era: %s", palavra_secreta);
-		break;
-	}
- }
-	return 0;
+    setlocale(LC_ALL, "Portuguese");
+
+    char palavra_secreta[15];
+    //maximo de 15 letras
+    int tamanho_ps = 0;
+    char escolha;
+    char palavra_secreta_underlines[15];
+    int acertos = 0;
+    int erros = 0;
+
+    do { // loop mínima quantidade
+
+        printf("\nBem vindo ao jogo da forca. \n");
+        printf("\nEscreva a palavra secreta: ");
+        scanf(" %s", &palavra_secreta);
+
+        tamanho_ps = strlen(palavra_secreta);
+
+        if (tamanho_ps < 7) {
+            printf ("\nA palavra não pode ter menos de 7 letras");
+            system("clear");
+            continue;
+        }
+
+        system("clear");
+
+        for (int i=0; i<tamanho_ps; i++) {
+            //printf("_ ");
+            palavra_secreta_underlines[i] = '_';
+            printf(" %c", palavra_secreta_underlines[i]);
+
+        }
+
+    } while ( tamanho_ps < 7 );
+
+
+    while (1) { //game loop
+
+        bool acertou = false;
+
+        printf(" Por favor, digite uma letra: \n");
+        scanf(" %c", &escolha);
+
+        system("clear");
+
+        for (int i =0; i<tamanho_ps; i++) {
+            if (palavra_secreta[i] == escolha) {
+                palavra_secreta_underlines[i] = escolha;
+                acertou = true;
+                acertos++;
+            }
+            printf(" %c", palavra_secreta_underlines[i]);
+        }
+
+        if (!acertou) {
+            printf(" Essa letra não existe na palavra. \n");
+            erros++;
+            printf(" Você tem %d erros.", erros);
+        }
+        else {
+            printf(" Você tem %d acertos:", acertos);
+        }
+
+        if ( acertos == tamanho_ps) {
+            printf("\nParabéns, você acertou a palavra! era %s", palavra_secreta);
+            break;
+        }
+
+        if (erros == 7) {
+            printf("\nO programa encerrou. Tentativa máxima de 7. A palavra secreta era: %s", palavra_secreta);
+            break;
+        }
+    }
+    return 0;
 }
