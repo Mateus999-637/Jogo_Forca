@@ -13,6 +13,8 @@ int main() {
     char palavra_secreta[15];
     //maximo de 15 letras
     int tamanho_ps = 0;
+    char tentativa[15];
+    int indice_tentativas = 0;
     char escolha;
     char palavra_secreta_underlines[15];
     int acertos = 0;
@@ -28,11 +30,11 @@ int main() {
 
         if (tamanho_ps < 7) {
             printf ("\nA palavra não pode ter menos de 7 letras");
-            system("clear");
+            system("cls");
             continue;
         }
 
-        system("clear");
+        system("cls");
 
         for (int i=0; i<tamanho_ps; i++) {
             //printf("_ ");
@@ -44,23 +46,42 @@ int main() {
     } while ( tamanho_ps < 7 );
 
 
-    while (1) { //game loop
-
+    while (1) { 
+		
         bool acertou = false;
 
         printf(" Por favor, digite uma letra: \n");
         scanf(" %c", &escolha);
+        
+        bool repetida = false;
 
-        system("clear");
+		for (int t = 0; t < indice_tentativas; t++) {
+    		if (tentativa[t] == escolha) {
+        	repetida = true;
+        	break;
+    		}
+		}
+		
+		if (repetida) {
+    	printf("Letra já tentada!\n");
+    	continue; 
+		}
+
+		tentativa[indice_tentativas] = escolha;
+		indice_tentativas++;
+
+        system("cls");
 
         for (int i =0; i<tamanho_ps; i++) {
-            if (palavra_secreta[i] == escolha) {
+            if (palavra_secreta[i] == escolha) {    
                 palavra_secreta_underlines[i] = escolha;
                 acertou = true;
                 acertos++;
+				}
+				printf(" %c", palavra_secreta_underlines[i]);
             }
-            printf(" %c", palavra_secreta_underlines[i]);
-        }
+            
+        
 
         if (!acertou) {
             printf(" Essa letra não existe na palavra. \n");
